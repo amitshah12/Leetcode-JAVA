@@ -33,24 +33,58 @@ Constraints:
 s consists of parentheses only '()[]{}'.
 */
 class Solution {
+    //Method-1
     public boolean isValid(String s) {
         Stack<Character>st = new Stack<>();
 
         for(char ch : s.toCharArray()){
-            if(ch == '('){
-                st.push(')');
-            } else if(ch == '{'){
-                st.push('}');
-            } else if(ch == '['){
-                st.push(']');
-            }else if(st.empty() || st.peek() != ch){
-                return false;
-            } else {
-                st.pop();
+            if(st.empty() || ch == '(' || ch == '{' || ch == '['){
+                st.push(ch);
+                continue;
+            }
+
+            if(ch == ')'){
+                if(st.peek() == '('){
+                    st.pop();
+                } else {
+                    return false;
+                }
+            } else if(ch == '}'){
+                if(st.peek() == '{') {
+                    st.pop();
+                } else {
+                    return false;
+                }
+            } else if (ch == ']'){
+                if(st.peek() == '['){
+                    st.pop();
+                } else {
+                    return false;
+                }
             }
         }
         return st.empty();
     }
+
+    //Method-2
+    // public boolean isValid(String s) {
+    //     Stack<Character>st = new Stack<>();
+
+    //     for(char ch : s.toCharArray()){
+    //         if(ch == '('){
+    //             st.push(')');
+    //         } else if(ch == '{'){
+    //             st.push('}');
+    //         } else if(ch == '['){
+    //             st.push(']');
+    //         }else if(st.empty() || st.peek() != ch){
+    //             return false;
+    //         } else {
+    //             st.pop();
+    //         }
+    //     }
+    //     return st.empty();
+    // }
 
     public static void main(String[] args) {
         // String s = "()";
