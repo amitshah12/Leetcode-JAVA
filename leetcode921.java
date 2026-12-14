@@ -25,21 +25,41 @@ s[i] is either '(' or ')'.
 */
 
 class Solution {
+    //Method-1 -> T(n) = O(n), S(n)= O(n)
+    // public int minAddToMakeValid(String s) {
+    //     Deque<Character> st = new ArrayDeque<>();
+    //     int count = 0;
+
+    //     for(char ch : s.toCharArray()){
+    //         if(ch == '('){
+    //             st.push(ch);
+    //         } else if(!st.isEmpty() && ch == ')'){
+    //             st.pop();
+    //         } else if(st.isEmpty() || ch == ')') {
+    //             count++;
+    //         }
+    //     }
+    //     return st.size() + count;
+    // }
+
+    //Method-1 -> T(n) = O(n), S(n)= O(1)
     public int minAddToMakeValid(String s) {
-        Stack<Character> st = new Stack<>();
-        int count = 0;
+        Deque<Character> st = new ArrayDeque<>();
+        int open = 0;
+        int additions = 0;
 
         for(char ch : s.toCharArray()){
             if(ch == '('){
-                st.push(ch);
-            } else if(!st.empty() && ch == ')'){
-                st.pop();
-            } else if(st.empty() || ch == ')') {
-                count++;
+                open++;
+            } else if (ch == ')'){
+                if(open>0){
+                    open--;
+                } else {
+                    additions++;
+                }
             }
-
         }
-        return st.size() + count;
+        return st.size() + additions;
     }
 
     public static void main(String[] args) {
